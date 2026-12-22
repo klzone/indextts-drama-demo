@@ -1,0 +1,162 @@
+[
+  {
+    "id": "01",
+    "character": "Narrator",
+    "ref": "ref4-male-sunny.wav",
+    "text": "深夜十一点，旧办公楼里只剩下最后一盏灯还亮着。",
+    "audio_s": 6.304,
+    "synth_s": 8.046,
+    "rtf": 1.276,
+    "file": "full-01-Narrator.wav"
+  },
+  {
+    "id": "02",
+    "character": "SuWan",
+    "ref": "ref1-female-warm.wav",
+    "text": "你终于来了。我还以为，你今晚不会出现。",
+    "audio_s": 3.669,
+    "synth_s": 16.632,
+    "rtf": 4.533,
+    "file": "full-02-SuWan.wav"
+  },
+  {
+    "id": "03",
+    "character": "GuChen",
+    "ref": "ref3-soft.wav",
+    "text": "路上出了点事。你没事吧？手怎么这么凉。",
+    "audio_s": 5.468,
+    "synth_s": 18.623,
+    "rtf": 3.406,
+    "file": "full-03-GuChen.wav"
+  },
+  {
+    "id": "04",
+    "character": "LuMing",
+    "ref": "ref5-male-steady.wav",
+    "text": "啧，真是一对患难与共的恋人。顾总，这份合同还等着你签字呢。",
+    "audio_s": 6.304,
+    "synth_s": 17.056,
+    "rtf": 2.705,
+    "file": "full-04-LuMing.wav"
+  },
+  {
+    "id": "05",
+    "character": "GuChen",
+    "ref": "ref3-male-passion.wav",
+    "text": "我告诉你，这份合同我一个字都不会签。谁要敢动她，先问问我同不同意！",
+    "audio_s": 7.221,
+    "synth_s": 21.498,
+    "rtf": 2.977,
+    "file": "full-05-GuChen.wav"
+  },
+  {
+    "id": "06",
+    "character": "SuWan",
+    "ref": "ref1-female-warm.wav",
+    "text": "等等……顾沉，别过去！他身后藏着东西！",
+    "audio_s": 4.029,
+    "synth_s": 4.742,
+    "rtf": 1.177,
+    "file": "full-06-SuWan.wav"
+  },
+  {
+    "id": "07",
+    "character": "LuMing",
+    "ref": "ref5-male-steady.wav",
+    "text": "现在情况很清楚。你们没有时间再犹豫了，立刻做决定，所有后果由我来承担。",
+    "audio_s": 6.699,
+    "synth_s": 5.113,
+    "rtf": 0.763,
+    "file": "full-07-LuMing.wav"
+  },
+  {
+    "id": "08",
+    "character": "SuWan",
+    "ref": "ref1-sad.wav",
+    "text": "原来三年前那份文件，是你伪造的……我们那么相信你，你怎么可以这样？",
+    "audio_s": 6.339,
+    "synth_s": 13.436,
+    "rtf": 2.12,
+    "file": "full-08-SuWan.wav"
+  },
+  {
+    "id": "09",
+    "character": "XiaoBei",
+    "ref": "ref2-female-lively.wav",
+    "text": "哇，好热闹啊！大家都到齐了？那正好，我带了点有意思的东西来！",
+    "audio_s": 6.026,
+    "synth_s": 8.329,
+    "rtf": 1.382,
+    "file": "full-09-XiaoBei.wav"
+  },
+  {
+    "id": "10",
+    "character": "GuChen",
+    "ref": "ref3-male-passion.wav",
+    "text": "小北，把东西放出来。",
+    "audio_s": 2.705,
+    "synth_s": 3.177,
+    "rtf": 1.175,
+    "file": "full-10-GuChen.wav"
+  },
+  {
+    "id": "11",
+    "character": "ADou",
+    "ref": "ref6-boy.wav",
+    "text": "哥哥姐姐，你们别吵啦！其实我早就知道真相了，只是没敢告诉你们。",
+    "audio_s": 6.699,
+    "synth_s": 6.926,
+    "rtf": 1.034,
+    "file": "full-11-ADou.wav"
+  },
+  {
+    "id": "12",
+    "character": "LuMing",
+    "ref": "ref5-angry.wav",
+    "text": "不可能！那份录音我明明已经删掉了！",
+    "audio_s": 3.947,
+    "synth_s": 3.974,
+    "rtf": 1.007,
+    "file": "full-12-LuMing.wav"
+  },
+  {
+    "id": "13",
+    "character": "SuWan",
+    "ref": "ref1-angry.wav",
+    "text": "你删掉的是副本！真正的原件，一直在我手里。",
+    "audio_s": 4.307,
+    "synth_s": 4.518,
+    "rtf": 1.049,
+    "file": "full-13-SuWan.wav"
+  },
+  {
+    "id": "14",
+    "character": "WangShen",
+    "ref": "ref7-dialect.wav",
+    "text": "哎呀妈呀，你咋不早说呢？这孩子，可把我给吓一跳！",
+    "audio_s": 5.306,
+    "synth_s": 6.073,
+    "rtf": 1.145,
+    "file": "full-14-WangShen.wav"
+  },
+  {
+    "id": "15",
+    "character": "GuChen",
+    "ref": "ref3-male-passion.wav",
+    "text": "事到如今，还有什么好说的？陆明，该结束了。",
+    "audio_s": 4.702,
+    "synth_s": 4.426,
+    "rtf": 0.941,
+    "file": "full-15-GuChen.wav"
+  },
+  {
+    "id": "16",
+    "character": "Narrator",
+    "ref": "ref4-male-sunny.wav",
+    "text": "深夜的雨停了。有些真相，终究会留在这间屋子里。",
+    "audio_s": 4.748,
+    "synth_s": 4.109,
+    "rtf": 0.865,
+    "file": "full-16-Narrator.wav"
+  }
+]

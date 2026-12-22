@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>《深夜来电》· IndexTTS-2.5 中文短剧配音测试</title>
+<meta name="theme-color" content="#07090F" />
+<style>
+  :root{
+    --bg:#07090F; --ink:#F2F6FD; --muted:#93A2BC; --dim:#6C7A92;
+    --line:rgba(255,255,255,.10); --blue:#3D8BFF; --cyan:#7FD8FF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 72px}
+  header{padding:22px 0 10px}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+  h1{font-size:clamp(26px,6vw,38px);line-height:1.16;letter-spacing:-.02em;margin:8px 0 10px;font-weight:600}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+  .master{position:sticky;top:0;z-index:5;background:rgba(7,9,15,.92);backdrop-filter:blur(10px);padding:10px 0 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  audio{display:block;width:100%;height:42px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+  .meta li{font-size:12px;color:#B7C4D8;border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#CBD6E8;background:rgba(255,255,255,.03);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .row{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:10px 12px;width:100%;text-align:left;font:inherit;color:inherit;background:rgba(255,255,255,.02);border:1px solid transparent;border-radius:12px;padding:12px 13px;cursor:pointer;transition:background .15s,border-color .15s}
+  .row:hover{background:rgba(255,255,255,.05)}
+  .row[aria-current="true"]{border-color:rgba(61,139,255,.6);background:rgba(61,139,255,.10)}
+  .row .who{display:flex;flex-direction:column;min-width:44px}
+  .row .name{font-size:13.5px;font-weight:600;letter-spacing:.02em}
+  .row .idx{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .row .txt{font-size:15.5px;line-height:1.55;color:#E3EAF6}
+  .row .dur{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;padding-top:3px}
+  .row .play{margin-top:3px;font-size:12px;color:#8DB8FF}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);line-height:1.8}
+  #linePlayer{position:fixed;left:-9999px;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">IndexTTS-2.5 · MLX int8 · Apple M6</div>
+    <h1>《深夜来电》<br>中文短剧配音测试</h1>
+    <p class="sub">16 句对白，7 个角色音色，含温柔、悲伤、爆发、阴沉、活泼、方言等情绪变化。点任意一句播放单句，或直接用上面的播放器听全片。</p>
+  </header>
+
+  <div class="master">
+    <audio controls preload="metadata" src="深夜来电-全片.mp3"></audio>
+    <ul class="meta">
+      <li>全片 91.7 秒</li>
+      <li>16 句 / 7 个声线</li>
+      <li>8 段情绪参考</li>
+      <li>22050Hz → MP3</li>
+    </ul>
+  </div>
+
+  <div class="legend">
+    <span class="chip"><i style="background:#9DB4D6"></i>旁白</span>
+    <span class="chip"><i style="background:#F4A6B8"></i>苏晚 · 女主</span>
+    <span class="chip"><i style="background:#6FA8FF"></i>顾沉 · 男主</span>
+    <span class="chip"><i style="background:#9C90B8"></i>陆明 · 反派</span>
+    <span class="chip"><i style="background:#7FD8FF"></i>小北 · 闺蜜</span>
+    <span class="chip"><i style="background:#7CE0A8"></i>阿豆 · 少年</span>
+    <span class="chip"><i style="background:#FFC66D"></i>王婶 · 方言</span>
+  </div>
+
+  <ul class="log" id="log"></ul>
+
+  <audio id="linePlayer" preload="metadata"></audio>
+
+  <footer>
+    声线基线来自 edge-tts 合成的参考音频，再经 IndexTTS-2.5 克隆并带入情绪。每个角色可继续替换成真人录音参考达到更自然的短剧质感。<br>
+    语音由本机 Apple M6 Mac mini 推理，权重与缓存存放在外置 2T 盘。
+  </footer>
+</div>
+
+<script>
+  const COLORS = {
+    'Narrator': '#9DB4D6', 'SuWan': '#F4A6B8', 'GuChen': '#6FA8FF',
+    'LuMing': '#9C90B8', 'XiaoBei': '#7FD8FF', 'ADou': '#7CE0A8', 'WangShen': '#FFC66D',
+  };
+  const NAMES = {
+    'Narrator': '旁白', 'SuWan': '苏晚', 'GuChen': '顾沉', 'LuMing': '陆明',
+    'XiaoBei': '小北', 'ADou': '阿豆', 'WangShen': '王婶',
+  };
+  const LINES = [
+    ['01','Narrator','深夜十一点，旧办公楼里只剩下最后一盏灯还亮着。','6.30'],
+    ['02','SuWan','你终于来了。我还以为，你今晚不会出现。','3.67'],
+    ['03','GuChen','路上出了点事。你没事吧？手怎么这么凉。','5.47'],
+    ['04','LuMing','啧，真是一对患难与共的恋人。顾总，这份合同还等着你签字呢。','6.30'],
+    ['05','GuChen','我告诉你，这份合同我一个字都不会签。谁要敢动她，先问问我同不同意！','7.22'],
+    ['06','SuWan','等等……顾沉，别过去！他身后藏着东西！','4.03'],
+    ['07','LuMing','现在情况很清楚。你们没有时间再犹豫了，立刻做决定，所有后果由我来承担。','6.70'],
+    ['08','SuWan','原来三年前那份文件，是你伪造的……我们那么相信你，你怎么可以这样？','6.34'],
+    ['09','XiaoBei','哇，好热闹啊！大家都到齐了？那正好，我带了点有意思的东西来！','6.03'],
+    ['10','GuChen','小北，把东西放出来。','2.71'],
+    ['11','ADou','哥哥姐姐，你们别吵啦！其实我早就知道真相了，只是没敢告诉你们。','6.70'],
+    ['12','LuMing','不可能！那份录音我明明已经删掉了！','3.95'],
+    ['13','SuWan','你删掉的是副本！真正的原件，一直在我手里。','4.31'],
+    ['14','WangShen','哎呀妈呀，你咋不早说呢？这孩子，可把我给吓一跳！','5.31'],
+    ['15','GuChen','事到如今，还有什么好说的？陆明，该结束了。','4.70'],
+    ['16','Narrator','深夜的雨停了。有些真相，终究会留在这间屋子里。','4.75'],
+  ];
+  const FILE_MAP = {
+    '01':'full-01-Narrator.mp3','02':'full-02-SuWan.mp3','03':'full-03-GuChen.mp3','04':'full-04-LuMing.mp3',
+    '05':'full-05-GuChen.mp3','06':'full-06-SuWan.mp3','07':'full-07-LuMing.mp3','08':'full-08-SuWan.mp3',
+    '09':'full-09-XiaoBei.mp3','10':'full-10-GuChen.mp3','11':'full-11-ADou.mp3','12':'full-12-LuMing.mp3',
+    '13':'full-13-SuWan.mp3','14':'full-14-WangShen.mp3','15':'full-15-GuChen.mp3','16':'full-16-Narrator.mp3',
+  };
+
+  const log = document.getElementById('log');
+  const player = document.getElementById('linePlayer');
+  let active = null;
+
+  LINES.forEach(([id, who, text, dur]) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.className = 'row';
+    btn.type = 'button';
+    btn.innerHTML = '<span class="who"><span class="idx">#' + id + '</span>' +
+      '<span class="name" style="color:' + COLORS[who] + '">' + NAMES[who] + '</span></span>' +
+      '<span class="txt">' + text + '</span>' +
+      '<span class="dur">' + dur + 's<br><span class="play">▶ 播放</span></span>';
+    btn.addEventListener('click', () => {
+      const src = 'lines/' + FILE_MAP[id];
+      if (active === btn && !player.paused) {
+        player.pause();
+        setCurrent(null);
+        return;
+      }
+      player.src = src;
+      player.play().catch(() => {});
+      setCurrent(btn);
+    });
+    li.appendChild(btn);
+    log.appendChild(li);
+  });
+
+  function setCurrent(btn) {
+    document.querySelectorAll('.row').forEach((el) => el.removeAttribute('aria-current'));
+    if (btn) btn.setAttribute('aria-current', 'true');
+    active = btn;
+  }
+
+  player.addEventListener('ended', () => {
+    setCurrent(null);
+  });
+</script>
+</body>
+</html>
+
