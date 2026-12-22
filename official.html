@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>官方 PyTorch 2.5（MPS）情绪向量对比 · 《深夜来电》</title>
+<meta name="theme-color" content="#07090F" />
+<style>
+  :root{--bg:#07090F;--ink:#F2F6FD;--muted:#93A2BC;--dim:#6C7A92;--line:rgba(255,255,255,.10);--blue:#3D8BFF;--cyan:#7FD8FF}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Noto Sans SC","Hiragino Sans GB",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 72px}
+  header{padding:24px 0 8px}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+  h1{font-size:clamp(24px,5.6vw,34px);line-height:1.2;letter-spacing:-.02em;margin:8px 0 10px;font-weight:600}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
+  .back{display:inline-block;font-size:13px;color:#8DB8FF;text-decoration:none;margin-bottom:14px}
+  .note{font-size:13px;color:#B7C4D8;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+  .card{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:0 0 12px}
+  .card h2{font-size:15px;margin:0 0 4px;letter-spacing:.02em}
+  .card .vec{font-size:12px;color:var(--dim);margin:0 0 10px;font-variant-numeric:tabular-nums}
+  .card .txt{font-size:15px;color:#E3EAF6;margin:0 0 12px}
+  .track{margin:0 0 10px}
+  .track:last-child{margin-bottom:0}
+  .track .label{display:flex;justify-content:space-between;font-size:12.5px;color:#A9B7CC;margin:0 0 4px}
+  .track .label b{font-weight:600;color:var(--ink)}
+  .track .label span{color:var(--dim);font-variant-numeric:tabular-nums}
+  audio{display:block;width:100%;height:40px}
+  table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:500}
+  td{color:#CBD6E8}
+  footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);line-height:1.8}
+  a{color:#8DB8FF}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">IndexTTS-2.5 · Official PyTorch · Apple M6 MPS</div>
+    <h1>官方 PyTorch 2.5 情绪向量对比</h1>
+    <p class="sub">同一女声参考（voice_09）、同一编码，对比 MLX v3 与官方 MPS 版。官方版逐句用 8 维情绪向量指导表演。</p>
+    <a class="back" href="./index.html">← 返回《深夜来电》v3 全片</a>
+  </header>
+
+  <div class="note">
+    官方版跑通了、转写正确，但在本机 Mac mini M6 / 16GB 上速度很慢：冷加载约 80 秒，三句共 16 秒音频花了约 186 秒，实时率约 11 到 12；推理时系统交换空间涨到 13GB 多。下面三句是真实输出，供你听感判断。
+  </div>
+
+  <div class="card">
+    <h2>02 · 苏晚 · 温柔期待</h2>
+    <p class="vec">emo_vector [0.35, 0, 0, 0, 0, 0, 0, 0.4]，emo_alpha 0.8，duration_factor 1.0</p>
+    <p class="txt">你终于来了。我还以为，你今晚不会出现。</p>
+    <div class="track">
+      <div class="label"><b>官方 PyTorch 2.5（MPS）</b><span>3.39 秒音频 / 合成 41.2 秒</span></div>
+      <audio controls preload="none" src="official/mps-02-SuWan-calm.mp3"></audio>
+    </div>
+    <div class="track">
+      <div class="label"><b>MLX v3（之前那版）</b><span>3.67 秒音频</span></div>
+      <audio controls preload="none" src="lines/v2-02-SuWan.mp3"></audio>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>08 · 苏晚 · 悲伤心碎</h2>
+    <p class="vec">emo_vector [0, 0, 0.8, 0, 0, 0.3, 0, 0]，emo_alpha 0.9，duration_factor 1.12</p>
+    <p class="txt">原来三年前那份文件，是你伪造的……我们那么相信你，你怎么可以这样？</p>
+    <div class="track">
+      <div class="label"><b>官方 PyTorch 2.5（MPS）</b><span>8.45 秒音频 / 合成 99.1 秒</span></div>
+      <audio controls preload="none" src="official/mps-08-SuWan-sad.mp3"></audio>
+    </div>
+    <div class="track">
+      <div class="label"><b>MLX v3（之前那版）</b><span>5.85 秒音频</span></div>
+      <audio controls preload="none" src="lines/v2-08-SuWan.mp3"></audio>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>13 · 苏晚 · 愤怒爆发</h2>
+    <p class="vec">emo_vector [0, 0.7, 0, 0, 0.1, 0, 0, 0]，emo_alpha 0.9，duration_factor 0.92</p>
+    <p class="txt">你删掉的是副本！真正的原件，一直在我手里。</p>
+    <div class="track">
+      <div class="label"><b>官方 PyTorch 2.5（MPS）</b><span>4.21 秒音频 / 合成 45.9 秒</span></div>
+      <audio controls preload="none" src="official/mps-13-SuWan-angry.mp3"></audio>
+    </div>
+    <div class="track">
+      <div class="label"><b>MLX v3（之前那版）</b><span>3.74 秒音频</span></div>
+      <audio controls preload="none" src="lines/v2-13-SuWan.mp3"></audio>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>句</th><th>版本</th><th>音频</th><th>合成</th><th>实时率</th><th>基频标准差</th></tr>
+    <tr><td>02 温柔</td><td>官方 MPS</td><td>3.39s</td><td>41.2s</td><td>12.2</td><td>87Hz</td></tr>
+    <tr><td>02 温柔</td><td>MLX v3</td><td>3.67s</td><td>—</td><td>约 0.9</td><td>89Hz</td></tr>
+    <tr><td>08 悲伤</td><td>官方 MPS</td><td>8.45s</td><td>99.1s</td><td>11.7</td><td>114Hz</td></tr>
+    <tr><td>08 悲伤</td><td>MLX v3</td><td>5.85s</td><td>—</td><td>约 0.7</td><td>75Hz</td></tr>
+    <tr><td>13 愤怒</td><td>官方 MPS</td><td>4.21s</td><td>45.9s</td><td>10.9</td><td>96Hz</td></tr>
+    <tr><td>13 愤怒</td><td>MLX v3</td><td>3.74s</td><td>—</td><td>约 0.8</td><td>76Hz</td></tr>
+  </table>
+
+  <footer>
+    官方版权重 5.2GB 来自 ModelScope，另补齐 w2v-bert 2.3GB 及辅助模型；虚拟环境在 /Volumes/2T游戏/IndexTTS/official。<br>
+    Whisper 转写：三句均识别，其中“原件”在官方愤怒句被转成“冤箭”，疑似咬字或情绪影响，请留意听感。<br>
+    推理由本机 Apple M6 Mac mini（16GB）执行，测试时后台游戏已退出。
+  </footer>
+</div>
+</body>
+</html>
+
