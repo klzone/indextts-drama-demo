@@ -35,6 +35,9 @@
   .row .dur{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;padding-top:3px}
   .row .play{margin-top:3px;font-size:12px;color:#8DB8FF}
   footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);line-height:1.8}
+  .compare{margin:0 0 16px}
+  .compare summary{cursor:pointer;font-size:12.5px;color:var(--dim);padding:6px 0;user-select:none}
+  .compare audio{margin-top:6px}
   #linePlayer{position:fixed;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 </head>
@@ -43,15 +46,15 @@
   <header>
     <div class="kicker">IndexTTS-2.5 · MLX int8 · Apple M6</div>
     <h1>《深夜来电》<br>中文短剧配音测试</h1>
-    <p class="sub">16 句对白，7 个角色音色，含温柔、悲伤、爆发、阴沉、活泼、方言等情绪变化。点任意一句播放单句，或直接用上面的播放器听全片。</p>
+    <p class="sub">v2：旁白、苏晚、顾沉换用官方示例里的真人声线参考，其余四个角色保持。<br>点任意一句播放单句，或直接用上面的播放器听全片。</p>
   </header>
 
   <div class="master">
     <audio controls preload="metadata" src="深夜来电-全片.mp3"></audio>
     <ul class="meta">
-      <li>全片 91.7 秒</li>
+      <li>全片 93.0 秒</li>
       <li>16 句 / 7 个声线</li>
-      <li>8 段情绪参考</li>
+      <li>3 条真人参考 + 4 条合成参考</li>
       <li>22050Hz → MP3</li>
     </ul>
   </div>
@@ -66,12 +69,17 @@
     <span class="chip"><i style="background:#FFC66D"></i>王婶 · 方言</span>
   </div>
 
+  <details class="compare">
+    <summary>对比：v1 旧版全片（合成参考）</summary>
+    <audio controls preload="none" src="深夜来电-全片-v1.mp3"></audio>
+  </details>
+
   <ul class="log" id="log"></ul>
 
   <audio id="linePlayer" preload="metadata"></audio>
 
   <footer>
-    声线基线来自 edge-tts 合成的参考音频，再经 IndexTTS-2.5 克隆并带入情绪。每个角色可继续替换成真人录音参考达到更自然的短剧质感。<br>
+    旁白（voice_06）、苏晚（voice_09）、顾沉（voice_12）改用了 IndexTTS 官方 Demo 里的真人参考录音；陆明、小北、阿豆、王婶沿用 edge-tts 参考。<br>
     语音由本机 Apple M6 Mac mini 推理，权重与缓存存放在外置 2T 盘。
   </footer>
 </div>
@@ -86,28 +94,28 @@
     'XiaoBei': '小北', 'ADou': '阿豆', 'WangShen': '王婶',
   };
   const LINES = [
-    ['01','Narrator','深夜十一点，旧办公楼里只剩下最后一盏灯还亮着。','6.30'],
+    ['01','Narrator','深夜十一点，旧办公楼里只剩下最后一盏灯还亮着。','6.34'],
     ['02','SuWan','你终于来了。我还以为，你今晚不会出现。','3.67'],
-    ['03','GuChen','路上出了点事。你没事吧？手怎么这么凉。','5.47'],
-    ['04','LuMing','啧，真是一对患难与共的恋人。顾总，这份合同还等着你签字呢。','6.30'],
-    ['05','GuChen','我告诉你，这份合同我一个字都不会签。谁要敢动她，先问问我同不同意！','7.22'],
-    ['06','SuWan','等等……顾沉，别过去！他身后藏着东西！','4.03'],
-    ['07','LuMing','现在情况很清楚。你们没有时间再犹豫了，立刻做决定，所有后果由我来承担。','6.70'],
-    ['08','SuWan','原来三年前那份文件，是你伪造的……我们那么相信你，你怎么可以这样？','6.34'],
-    ['09','XiaoBei','哇，好热闹啊！大家都到齐了？那正好，我带了点有意思的东西来！','6.03'],
-    ['10','GuChen','小北，把东西放出来。','2.71'],
-    ['11','ADou','哥哥姐姐，你们别吵啦！其实我早就知道真相了，只是没敢告诉你们。','6.70'],
-    ['12','LuMing','不可能！那份录音我明明已经删掉了！','3.95'],
-    ['13','SuWan','你删掉的是副本！真正的原件，一直在我手里。','4.31'],
-    ['14','WangShen','哎呀妈呀，你咋不早说呢？这孩子，可把我给吓一跳！','5.31'],
-    ['15','GuChen','事到如今，还有什么好说的？陆明，该结束了。','4.70'],
-    ['16','Narrator','深夜的雨停了。有些真相，终究会留在这间屋子里。','4.75'],
+    ['03','GuChen','路上出了点事。你没事吧？手怎么这么凉。','5.40'],
+    ['04','LuMing','啧，真是一对患难与共的恋人。顾总，这份合同还等着你签字呢。','6.47'],
+    ['05','GuChen','我告诉你，这份合同我一个字都不会签。谁要敢动她，先问问我同不同意！','7.51'],
+    ['06','SuWan','等等……顾沉，别过去！他身后藏着东西！','3.26'],
+    ['07','LuMing','现在情况很清楚。你们没有时间再犹豫了，立刻做决定，所有后果由我来承担。','6.91'],
+    ['08','SuWan','原来三年前那份文件，是你伪造的……我们那么相信你，你怎么可以这样？','5.85'],
+    ['09','XiaoBei','哇，好热闹啊！大家都到齐了？那正好，我带了点有意思的东西来！','6.42'],
+    ['10','GuChen','小北，把东西放出来。','2.82'],
+    ['11','ADou','哥哥姐姐，你们别吵啦！其实我早就知道真相了，只是没敢告诉你们。','6.86'],
+    ['12','LuMing','不可能！那份录音我明明已经删掉了！','4.19'],
+    ['13','SuWan','你删掉的是副本！真正的原件，一直在我手里。','3.74'],
+    ['14','WangShen','哎呀妈呀，你咋不早说呢？这孩子，可把我给吓一跳！','5.78'],
+    ['15','GuChen','事到如今，还有什么好说的？陆明，该结束了。','4.66'],
+    ['16','Narrator','深夜的雨停了。有些真相，终究会留在这间屋子里。','5.86'],
   ];
   const FILE_MAP = {
-    '01':'full-01-Narrator.mp3','02':'full-02-SuWan.mp3','03':'full-03-GuChen.mp3','04':'full-04-LuMing.mp3',
-    '05':'full-05-GuChen.mp3','06':'full-06-SuWan.mp3','07':'full-07-LuMing.mp3','08':'full-08-SuWan.mp3',
-    '09':'full-09-XiaoBei.mp3','10':'full-10-GuChen.mp3','11':'full-11-ADou.mp3','12':'full-12-LuMing.mp3',
-    '13':'full-13-SuWan.mp3','14':'full-14-WangShen.mp3','15':'full-15-GuChen.mp3','16':'full-16-Narrator.mp3',
+    '01':'v2-01-Narrator.mp3','02':'v2-02-SuWan.mp3','03':'v2-03-GuChen.mp3','04':'v2-04-LuMing.mp3',
+    '05':'v2-05-GuChen.mp3','06':'v2-06-SuWan.mp3','07':'v2-07-LuMing.mp3','08':'v2-08-SuWan.mp3',
+    '09':'v2-09-XiaoBei.mp3','10':'v2-10-GuChen.mp3','11':'v2-11-ADou.mp3','12':'v2-12-LuMing.mp3',
+    '13':'v2-13-SuWan.mp3','14':'v2-14-WangShen.mp3','15':'v2-15-GuChen.mp3','16':'v2-16-Narrator.mp3',
   };
 
   const log = document.getElementById('log');

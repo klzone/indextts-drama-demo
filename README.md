@@ -1,9 +1,11 @@
-# IndexTTS-2.5 MLX 中文短剧配音测试
+# IndexTTS-2.5 MLX 中文短剧配音测试（v2）
+
+v2 改动：旁白、苏晚、顾沉改用 IndexTTS 官方 Demo 中的真人参考录音（voice_06 / voice_09 / voice_12），其余四个角色沿用 edge-tts 参考。全片 93.0 秒，旧版保存在 `深夜来电-全片-v1.mp3`。
 
 在线试听：https://klzone.github.io/indextts-drama-demo/
 
-- 16 句对白，7 个角色音色，8 段情绪参考
-- 《深夜来电》全片 91.7 秒，MP3 160k
+- 16 句对白，7 个角色音色
+- 《深夜来电》v2 全片 93.0 秒，MP3 160k
 - 本机 Apple M6 Mac mini（16GB）推理，权重与缓存都在外置 2T 盘
 
 ## 本目录
