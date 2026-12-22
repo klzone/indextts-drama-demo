@@ -1,0 +1,38 @@
+[
+  {
+    "id": "04",
+    "character": "LuMing",
+    "ref": "human:voice_07.wav",
+    "text": "啧，真是一对患难与共的恋人。顾总，这份合同还等着你签字呢。",
+    "duration_factor": 1.0,
+    "pause": 0.4,
+    "audio_s": 5.55,
+    "synth_s": 4.05,
+    "rtf": 0.73,
+    "file": "v3-04-LuMing.wav"
+  },
+  {
+    "id": "07",
+    "character": "LuMing",
+    "ref": "human:voice_07.wav",
+    "text": "现在情况很清楚。你们没有时间再犹豫了，立刻做决定，所有后果由我来承担。",
+    "duration_factor": 1.0,
+    "pause": 0.45,
+    "audio_s": 6.06,
+    "synth_s": 4.182,
+    "rtf": 0.69,
+    "file": "v3-07-LuMing.wav"
+  },
+  {
+    "id": "12",
+    "character": "LuMing",
+    "ref": "human:voice_07.wav",
+    "text": "不可能！那份录音我明明已经删掉了！",
+    "duration_factor": 0.95,
+    "pause": 0.4,
+    "audio_s": 3.146,
+    "synth_s": 2.202,
+    "rtf": 0.7,
+    "file": "v3-12-LuMing.wav"
+  }
+]

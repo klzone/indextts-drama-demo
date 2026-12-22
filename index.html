@@ -46,15 +46,15 @@
   <header>
     <div class="kicker">IndexTTS-2.5 · MLX int8 · Apple M6</div>
     <h1>《深夜来电》<br>中文短剧配音测试</h1>
-    <p class="sub">v2：旁白、苏晚、顾沉换用官方示例里的真人声线参考，其余四个角色保持。<br>点任意一句播放单句，或直接用上面的播放器听全片。</p>
+    <p class="sub">v3：陆明也换成了官方示例的真人声线（voice_07），七个角色全部脱离播音腔。<br>点任意一句播放单句，或直接用上面的播放器听全片。</p>
   </header>
 
   <div class="master">
     <audio controls preload="metadata" src="深夜来电-全片.mp3"></audio>
     <ul class="meta">
-      <li>全片 93.0 秒</li>
+      <li>全片 90.2 秒</li>
       <li>16 句 / 7 个声线</li>
-      <li>3 条真人参考 + 4 条合成参考</li>
+      <li>4 条真人参考</li>
       <li>22050Hz → MP3</li>
     </ul>
   </div>
@@ -70,8 +70,12 @@
   </div>
 
   <details class="compare">
-    <summary>对比：v1 旧版全片（合成参考）</summary>
-    <audio controls preload="none" src="深夜来电-全片-v1.mp3"></audio>
+    <summary>对比：v2 旧版（陆明还是播音腔）</summary>
+    <audio controls preload="none" src="深夜来电-全片-v2.mp3"></audio>
+  </details>
+  <details class="compare">
+    <summary>备选：陆明低沉戏剧声线版（emo_sad）</summary>
+    <audio controls preload="none" src="深夜来电-全片-v3b.mp3"></audio>
   </details>
 
   <ul class="log" id="log"></ul>
@@ -79,7 +83,7 @@
   <audio id="linePlayer" preload="metadata"></audio>
 
   <footer>
-    旁白（voice_06）、苏晚（voice_09）、顾沉（voice_12）改用了 IndexTTS 官方 Demo 里的真人参考录音；陆明、小北、阿豆、王婶沿用 edge-tts 参考。<br>
+    旁白（voice_06）、苏晚（voice_09）、顾沉（voice_12）、陆明（voice_07）改用 IndexTTS 官方 Demo 里的真人参考录音；小北、阿豆、王婶沿用 edge-tts 参考。<br>
     语音由本机 Apple M6 Mac mini 推理，权重与缓存存放在外置 2T 盘。
   </footer>
 </div>
@@ -97,24 +101,24 @@
     ['01','Narrator','深夜十一点，旧办公楼里只剩下最后一盏灯还亮着。','6.34'],
     ['02','SuWan','你终于来了。我还以为，你今晚不会出现。','3.67'],
     ['03','GuChen','路上出了点事。你没事吧？手怎么这么凉。','5.40'],
-    ['04','LuMing','啧，真是一对患难与共的恋人。顾总，这份合同还等着你签字呢。','6.47'],
+    ['04','LuMing','啧，真是一对患难与共的恋人。顾总，这份合同还等着你签字呢。','5.55'],
     ['05','GuChen','我告诉你，这份合同我一个字都不会签。谁要敢动她，先问问我同不同意！','7.51'],
     ['06','SuWan','等等……顾沉，别过去！他身后藏着东西！','3.26'],
-    ['07','LuMing','现在情况很清楚。你们没有时间再犹豫了，立刻做决定，所有后果由我来承担。','6.91'],
+    ['07','LuMing','现在情况很清楚。你们没有时间再犹豫了，立刻做决定，所有后果由我来承担。','6.06'],
     ['08','SuWan','原来三年前那份文件，是你伪造的……我们那么相信你，你怎么可以这样？','5.85'],
     ['09','XiaoBei','哇，好热闹啊！大家都到齐了？那正好，我带了点有意思的东西来！','6.42'],
     ['10','GuChen','小北，把东西放出来。','2.82'],
     ['11','ADou','哥哥姐姐，你们别吵啦！其实我早就知道真相了，只是没敢告诉你们。','6.86'],
-    ['12','LuMing','不可能！那份录音我明明已经删掉了！','4.19'],
+    ['12','LuMing','不可能！那份录音我明明已经删掉了！','3.15'],
     ['13','SuWan','你删掉的是副本！真正的原件，一直在我手里。','3.74'],
     ['14','WangShen','哎呀妈呀，你咋不早说呢？这孩子，可把我给吓一跳！','5.78'],
     ['15','GuChen','事到如今，还有什么好说的？陆明，该结束了。','4.66'],
     ['16','Narrator','深夜的雨停了。有些真相，终究会留在这间屋子里。','5.86'],
   ];
   const FILE_MAP = {
-    '01':'v2-01-Narrator.mp3','02':'v2-02-SuWan.mp3','03':'v2-03-GuChen.mp3','04':'v2-04-LuMing.mp3',
-    '05':'v2-05-GuChen.mp3','06':'v2-06-SuWan.mp3','07':'v2-07-LuMing.mp3','08':'v2-08-SuWan.mp3',
-    '09':'v2-09-XiaoBei.mp3','10':'v2-10-GuChen.mp3','11':'v2-11-ADou.mp3','12':'v2-12-LuMing.mp3',
+    '01':'v2-01-Narrator.mp3','02':'v2-02-SuWan.mp3','03':'v2-03-GuChen.mp3','04':'v3-04-LuMing.mp3',
+    '05':'v2-05-GuChen.mp3','06':'v2-06-SuWan.mp3','07':'v3-07-LuMing.mp3','08':'v2-08-SuWan.mp3',
+    '09':'v2-09-XiaoBei.mp3','10':'v2-10-GuChen.mp3','11':'v2-11-ADou.mp3','12':'v3-12-LuMing.mp3',
     '13':'v2-13-SuWan.mp3','14':'v2-14-WangShen.mp3','15':'v2-15-GuChen.mp3','16':'v2-16-Narrator.mp3',
   };
 
